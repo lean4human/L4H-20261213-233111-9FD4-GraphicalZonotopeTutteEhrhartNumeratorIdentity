@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite undirected graph, with each edge occurrence counted separately.",
+      "id": "finite-graph",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (endpoints : Fin m → Fin n × Fin n),\n    let r := jzRank endpoints Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graphical zonotope $Z_G$ is the Minkowski sum of $[e_u,e_v]$ over edges with endpoints $u,v$, where $e_u$ is the coordinate unit vector at $u$. A loop contributes the origin, as in the paper, and the empty sum is the origin.",
+      "id": "lattice-points",
+      "lean_fragment": "noncomputable def jzLatticeCount {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (t : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℤ // ∃ weights : Fin m → ℝ,\n    (∀ e, 0 ≤ weights e ∧ weights e ≤ (t : ℝ)) ∧\n    ∀ v, (x v : ℝ) =\n      ∑ e : Fin m,\n        (if (endpoints e).1 = (endpoints e).2 then 0 else\n          (if v = (endpoints e).1 then (t : ℝ) - weights e else 0) +\n          (if v = (endpoints e).2 then weights e else 0)) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $r=|V|-c(G)$ with $c(G)$ the number of connected components.",
+      "id": "graphic-rank",
+      "lean_fragment": "def jzConnectivity {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (edges : Finset (Fin m)) : Setoid (Fin n) where\n  r u v := ∀ R : Setoid (Fin n),\n    (∀ e ∈ edges, R.r (endpoints e).1 (endpoints e).2) → R.r u v\n  iseqv := {\n    refl := by\n      intro u R hR\n      exact R.iseqv.refl u\n    symm := by\n      intro u v huv R hR\n      exact R.iseqv.symm (huv R hR)\n    trans := by\n      intro u v w huv hvw R hR\n      exact R.iseqv.trans (huv R hR) (hvw R hR)\n  }\n\nnoncomputable def jzRank {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (edges : Finset (Fin m)) : ℕ :=\n  n - Nat.card (Quotient (jzConnectivity endpoints edges))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q_G(u)=T_G(1+u,1)$ or $Q_G(u)=M_G(1+u,1)$",
+      "id": "tutte-specialization",
+      "lean_fragment": "noncomputable def jzShiftedTutteSlice {n m : ℕ} (endpoints : Fin m → Fin n × Fin n) :\n    Polynomial ℤ := by\n  classical\n  let edges : Finset (Fin m) := Finset.univ\n  exact ∑ A ∈ edges.powerset.filter (fun A => jzRank endpoints A = A.card),\n    Polynomial.monomial (jzRank endpoints edges - jzRank endpoints A) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "put $a_k=[u^{r-k}]Q_G(u)$ for $0\\le k\\le r$.",
+      "id": "reversed-coefficients",
+      "lean_fragment": "noncomputable def jzTutteValues (r : ℕ) (Q : Polynomial ℤ) (t : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (r + 1), Q.coeff (r - k) * (t : ℤ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Ehrhart numerator satisfies $h_G^*(z)=(1-z)^{r+1}\\sum_{t\\ge0}L_G(t)z^t$, where $L_G(t)=\\#(tZ_G\\cap\\mathbb Z^V)$.",
+      "id": "ehrhart-series",
+      "lean_fragment": "noncomputable def jzEhrhartNumerator (r : ℕ) (values : ℕ → ℤ) : Polynomial ℤ :=\n  ∑ j ∈ Finset.range (r + 1),\n    Polynomial.monomial j\n      (∑ i ∈ Finset.range (j + 1),\n        (-1 : ℤ) ^ i * ((r + 1).choose i : ℤ) * values (j - i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$",
+      "id": "numerator-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (endpoints : Fin m → Fin n × Fin n),\n    let r := jzRank endpoints Finset.univ\n    jzEhrhartNumerator r (fun t => (jzLatticeCount endpoints t : ℤ)) =\n      jzEhrhartNumerator r (jzTutteValues r (jzShiftedTutteSlice endpoints))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term with exponent zero uses $0^0=1$.",
+      "id": "zero-dilation",
+      "lean_fragment": "noncomputable def jzTutteValues (r : ℕ) (Q : Polynomial ℤ) (t : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (r + 1), Q.coeff (r - k) * (t : ℤ) ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4f265c756100f63daedcda897cebe3b1e07c70ea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement gives every numerator coefficient as a binomial sum of values reconstructed from the shifted Tutte specialization. It covers loops, parallel edges, disconnected graphs and the zero dilate.",
+      "credit": "Xinru Jiang and Yangbiao Zhou pose the third problem in the final section. Their Ehrhart polynomial identity and the series calculation in the proof of their first main theorem give the answer, with the incidence specialization identified before the stated recurrence.",
+      "motivation": "The Ehrhart numerator encodes the number of lattice points in dilates of a graphical zonotope. Jiang and Zhou ask how to obtain this numerator from the ordinary or arithmetic Tutte polynomial.",
+      "statement": "Problem 3 asks for an identity between the $h^*$-polynomial and the ordinary Tutte polynomial or the arithmetic Tutte polynomial. Let $Q_G(u)=T_G(1+u,1)$ or $Q_G(u)=M_G(1+u,1)$, and put $a_k=[u^{r-k}]Q_G(u)$ for $0\\le k\\le r$. The two choices agree for the signed incidence vectors of a graph. Equation (10) and the Ehrhart series give the identity\n\n$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$\n\nThe term with exponent zero uses $0^0=1$.",
+      "title": "Tutte formula for the h-star polynomial of a graphical zonotope"
+    },
+    "zh": {
+      "contribution": "冻结命题把每个分子系数写成二项式系数加权的和，其中的格点计数值由移位后的 Tutte 特化重构。它涵盖自环、平行边、不连通图和零倍伸缩。",
+      "credit": "Xinru Jiang 和 Yangbiao Zhou 在末节提出第三问。他们给出的 Ehrhart 多项式恒等式、第一项主要定理的级数计算以及递推推论前关于关联向量的说明共同给出这一答案。",
+      "motivation": "图带形多面体的 Ehrhart 分子编码各整数倍伸缩中的格点数。Jiang 和 Zhou 问如何从普通或算术 Tutte 多项式求出这个分子。",
+      "statement": "问题 3 寻找联系 $h^*$ 多项式与普通 Tutte 多项式或算术 Tutte 多项式的恒等式。取 $Q_G(u)=T_G(1+u,1)$ 或 $Q_G(u)=M_G(1+u,1)$，并对 $0\\le k\\le r$ 设 $a_k=[u^{r-k}]Q_G(u)$。对图的带符号关联向量，两种取法一致。由式（10）及 Ehrhart 级数得到恒等式\n\n$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$\n\n指数为零的项采用 $0^0=1$。",
+      "title": "图带形多面体 h 星多项式的 Tutte 公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-233111-9FD4-GraphicalZonotopeTutteEhrhartNumeratorIdentity",
+  "review_scope": {
+    "boundary_cases": "The empty graph and loop-only graphs give rank zero and a single lattice point at each dilation. At dilation zero every segment collapses to the origin. Parallel edges retain separate indices, and isolated vertices are counted as components.",
+    "correspondence": {
+      "conclusion": "The Ehrhart numerator equals the full polynomial obtained by reversing the shifted Tutte coefficients into dilation values and taking their alternating binomial transform through the graph rank.",
+      "correspondence": "The endpoint zonotope differs from the signed incidence zonotope by an integral translation. Equation 10 reverses the coefficients of the shifted slice, and the proof on page 7 identifies the Ehrhart series whose coefficients the Lean binomial sum extracts.",
+      "definitions": "Lean uses indexed endpoints, the least component equivalence relation, integral points satisfying real edge interval constraints, the forest expansion of the shifted Tutte slice, and the binomial weight on Ehrhart values.",
+      "hypotheses": "The graph is finite and undirected, with separate edge occurrences, zero loop contributions and the unweighted signed incidence list in the ambient integral vertex lattice. The dilations are by nonnegative integers.",
+      "reviewer": "site-review-0z6z-MulZkYgeBLegTHHLkxUDERZSKCbPEP0R-c6Yi0",
+      "scope": "The ordinary specialization answers the alternative allowed in Problem 3 and also represents the arithmetic specialization of this incidence list. The distinct questions about graph statistics, decomposition counts, coefficient shape and roots have their own source coordinates.",
+      "source_statement": "Section 4, Problem 3 on printed page 22 asks for an identity between the graphical zonotope h-star polynomial and the ordinary or arithmetic Tutte polynomial using equation 10 and the Ehrhart series."
+    },
+    "dependencies": "The comparison uses the graph conventions on page 2, the Ehrhart series calculation on page 7, Corollary 2.9 and equation 10, and the incidence unimodularity paragraph before Corollary 2.11. The series transform uses formal coefficient extraction.",
+    "domains": "The universal quantifiers range over natural numbers of vertices and edge occurrences and every assignment of endpoint pairs. The lattice points have integer coordinates, the segment parameters are real, and the numerator is a polynomial with integer coefficients.",
+    "nonvacuity": "Every finite graph in the source admits an indexed presentation. Choosing all real parameters to be zero gives an integral endpoint sum, and bounded coordinates imply the lattice-point subtype is finite. A one-edge graph has lattice count one plus the dilation parameter.",
+    "preparer": "site-publication-4f265c756100f63daedcda897cebe3b1e07c70ea",
+    "reviewer": "site-review-0z6z-MulZkYgeBLegTHHLkxUDERZSKCbPEP0R-c6Yi0",
+    "source_sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488",
+    "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Yangbiao Zhou"
+    ],
+    "locator": "Section 4, Problem 3, printed page 22.",
+    "path": "README.md",
+    "prior_credit": "Xinru Jiang and Yangbiao Zhou posed Problem 3 and proved the Ehrhart polynomial formula in the cited version. Equation (10) supplies the polynomial coefficients from the arithmetic Tutte specialization. The proof of Theorem 1.2 supplies the Ehrhart series transform. The paragraph before Corollary 2.11 identifies the ordinary and arithmetic Tutte specializations for the signed incidence list.",
+    "revision": "4f265c756100f63daedcda897cebe3b1e07c70ea",
+    "sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488"
+  },
+  "source_digest": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488",
+  "sources": {
+    "README.md": {
+      "sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef jzConnectivity {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (edges : Finset (Fin m)) : Setoid (Fin n) where\n  r u v := ∀ R : Setoid (Fin n),\n    (∀ e ∈ edges, R.r (endpoints e).1 (endpoints e).2) → R.r u v\n  iseqv := {\n    refl := by\n      intro u R hR\n      exact R.iseqv.refl u\n    symm := by\n      intro u v huv R hR\n      exact R.iseqv.symm (huv R hR)\n    trans := by\n      intro u v w huv hvw R hR\n      exact R.iseqv.trans (huv R hR) (hvw R hR)\n  }\n\nnoncomputable def jzRank {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (edges : Finset (Fin m)) : ℕ :=\n  n - Nat.card (Quotient (jzConnectivity endpoints edges))\n\nnoncomputable def jzLatticeCount {n m : ℕ} (endpoints : Fin m → Fin n × Fin n)\n    (t : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℤ // ∃ weights : Fin m → ℝ,\n    (∀ e, 0 ≤ weights e ∧ weights e ≤ (t : ℝ)) ∧\n    ∀ v, (x v : ℝ) =\n      ∑ e : Fin m,\n        (if (endpoints e).1 = (endpoints e).2 then 0 else\n          (if v = (endpoints e).1 then (t : ℝ) - weights e else 0) +\n          (if v = (endpoints e).2 then weights e else 0)) }\n\nnoncomputable def jzShiftedTutteSlice {n m : ℕ} (endpoints : Fin m → Fin n × Fin n) :\n    Polynomial ℤ := by\n  classical\n  let edges : Finset (Fin m) := Finset.univ\n  exact ∑ A ∈ edges.powerset.filter (fun A => jzRank endpoints A = A.card),\n    Polynomial.monomial (jzRank endpoints edges - jzRank endpoints A) 1\n\nnoncomputable def jzTutteValues (r : ℕ) (Q : Polynomial ℤ) (t : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (r + 1), Q.coeff (r - k) * (t : ℤ) ^ k\n\nnoncomputable def jzEhrhartNumerator (r : ℕ) (values : ℕ → ℤ) : Polynomial ℤ :=\n  ∑ j ∈ Finset.range (r + 1),\n    Polynomial.monomial j\n      (∑ i ∈ Finset.range (j + 1),\n        (-1 : ℤ) ^ i * ((r + 1).choose i : ℤ) * values (j - i))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (endpoints : Fin m → Fin n × Fin n),\n    let r := jzRank endpoints Finset.univ\n    jzEhrhartNumerator r (fun t => (jzLatticeCount endpoints t : ℤ)) =\n      jzEhrhartNumerator r (jzTutteValues r (jzShiftedTutteSlice endpoints))\n",
+    "state": "preparing",
+    "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf"
+  },
+  "target_id": "proposition"
+}
