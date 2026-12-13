@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf",
-      "source": {
-        "revision": "4f265c756100f63daedcda897cebe3b1e07c70ea",
-        "path": "README.md",
-        "sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488",
-        "authors": [
-          "Xinru Jiang",
-          "Yangbiao Zhou"
-        ],
-        "locator": "Section 4, Problem 3, printed page 22.",
-        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed Problem 3 and proved the Ehrhart polynomial formula in the cited version. Equation (10) supplies the polynomial coefficients from the arithmetic Tutte specialization. The proof of Theorem 1.2 supplies the Ehrhart series transform. The paragraph before Corollary 2.11 identifies the ordinary and arithmetic Tutte specializations for the signed incidence list."
-      },
       "reading": {
         "en": {
           "statement": "Problem 3 asks for an identity between the $h^*$-polynomial and the ordinary Tutte polynomial or the arithmetic Tutte polynomial. Let $Q_G(u)=T_G(1+u,1)$ or $Q_G(u)=M_G(1+u,1)$, and put $a_k=[u^{r-k}]Q_G(u)$ for $0\\le k\\le r$. The two choices agree for the signed incidence vectors of a graph. Equation (10) and the Ehrhart series give the identity\n\n$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$\n\nThe term with exponent zero uses $0^0=1$.",
@@ -36,7 +23,44 @@
           "title": "图带形多面体 h 星多项式的 Tutte 公式",
           "value": "把图的 Tutte 特化与 Ehrhart 分子的逐项系数公式写成可验证的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty graph and loop-only graphs give rank zero and a single lattice point at each dilation. At dilation zero every segment collapses to the origin. Parallel edges retain separate indices, and isolated vertices are counted as components.",
+        "correspondence": {
+          "conclusion": "The Ehrhart numerator equals the full polynomial obtained by reversing the shifted Tutte coefficients into dilation values and taking their alternating binomial transform through the graph rank.",
+          "correspondence": "The endpoint zonotope differs from the signed incidence zonotope by an integral translation. Equation 10 reverses the coefficients of the shifted slice, and the proof on page 7 identifies the Ehrhart series whose coefficients the Lean binomial sum extracts.",
+          "definitions": "Lean uses indexed endpoints, the least component equivalence relation, integral points satisfying real edge interval constraints, the forest expansion of the shifted Tutte slice, and the binomial weight on Ehrhart values.",
+          "hypotheses": "The graph is finite and undirected, with separate edge occurrences, zero loop contributions and the unweighted signed incidence list in the ambient integral vertex lattice. The dilations are by nonnegative integers.",
+          "reviewer": "site-review-0z6z-MulZkYgeBLegTHHLkxUDERZSKCbPEP0R-c6Yi0",
+          "scope": "The ordinary specialization answers the alternative allowed in Problem 3 and also represents the arithmetic specialization of this incidence list. The distinct questions about graph statistics, decomposition counts, coefficient shape and roots have their own source coordinates.",
+          "source_statement": "Section 4, Problem 3 on printed page 22 asks for an identity between the graphical zonotope h-star polynomial and the ordinary or arithmetic Tutte polynomial using equation 10 and the Ehrhart series."
+        },
+        "dependencies": "The comparison uses the graph conventions on page 2, the Ehrhart series calculation on page 7, Corollary 2.9 and equation 10, and the incidence unimodularity paragraph before Corollary 2.11. The series transform uses formal coefficient extraction.",
+        "domains": "The universal quantifiers range over natural numbers of vertices and edge occurrences and every assignment of endpoint pairs. The lattice points have integer coordinates, the segment parameters are real, and the numerator is a polynomial with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "591161e9044276d28ddfc3fe26fb415d9ea07c7c8b9feaf3509cb876d6b9db87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e8c3c0a3be4f572e42f06c0336f63bc2ae0b6669bdbd30e1a426a0a712dafa97"
+        },
+        "nonvacuity": "Every finite graph in the source admits an indexed presentation. Choosing all real parameters to be zero gives an integral endpoint sum, and bounded coordinates imply the lattice-point subtype is finite. A one-edge graph has lattice count one plus the dilation parameter.",
+        "preparer": "site-publication-4f265c756100f63daedcda897cebe3b1e07c70ea",
+        "reviewer": "site-review-0z6z-MulZkYgeBLegTHHLkxUDERZSKCbPEP0R-c6Yi0",
+        "source_sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488",
+        "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf"
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 3, printed page 22.",
+        "path": "README.md",
+        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed Problem 3 and proved the Ehrhart polynomial formula in the cited version. Equation (10) supplies the polynomial coefficients from the arithmetic Tutte specialization. The proof of Theorem 1.2 supplies the Ehrhart series transform. The paragraph before Corollary 2.11 identifies the ordinary and arithmetic Tutte specializations for the signed incidence list.",
+        "revision": "4f265c756100f63daedcda897cebe3b1e07c70ea",
+        "sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488"
+      },
+      "state": "ready",
+      "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf"
     }
   }
 }
