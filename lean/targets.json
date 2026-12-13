@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-233111-9FD4-GraphicalZonotopeTutteEhrhartNumeratorIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e5ea2df56c001592db474f064055bc78e961253585637b82e6248beb27defcbf",
+      "source": {
+        "revision": "4f265c756100f63daedcda897cebe3b1e07c70ea",
+        "path": "README.md",
+        "sha256": "c3ab729e6156ed3097d8c7bfd769c754a78e241d41fe1b8893419e055a464488",
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 3, printed page 22.",
+        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed Problem 3 and proved the Ehrhart polynomial formula in the cited version. Equation (10) supplies the polynomial coefficients from the arithmetic Tutte specialization. The proof of Theorem 1.2 supplies the Ehrhart series transform. The paragraph before Corollary 2.11 identifies the ordinary and arithmetic Tutte specializations for the signed incidence list."
+      },
+      "reading": {
+        "en": {
+          "statement": "Problem 3 asks for an identity between the $h^*$-polynomial and the ordinary Tutte polynomial or the arithmetic Tutte polynomial. Let $Q_G(u)=T_G(1+u,1)$ or $Q_G(u)=M_G(1+u,1)$, and put $a_k=[u^{r-k}]Q_G(u)$ for $0\\le k\\le r$. The two choices agree for the signed incidence vectors of a graph. Equation (10) and the Ehrhart series give the identity\n\n$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$\n\nThe term with exponent zero uses $0^0=1$.",
+          "title": "Tutte formula for the h-star polynomial of a graphical zonotope",
+          "value": "Formalizes the identity that computes every coefficient of the Ehrhart numerator from the Tutte specialization of the graph."
+        },
+        "zh": {
+          "statement": "问题 3 寻找联系 $h^*$ 多项式与普通 Tutte 多项式或算术 Tutte 多项式的恒等式。取 $Q_G(u)=T_G(1+u,1)$ 或 $Q_G(u)=M_G(1+u,1)$，并对 $0\\le k\\le r$ 设 $a_k=[u^{r-k}]Q_G(u)$。对图的带符号关联向量，两种取法一致。由式（10）及 Ehrhart 级数得到恒等式\n\n$$h_G^*(z)=\\sum_{j=0}^{r}z^j\\sum_{i=0}^{j}(-1)^i\\binom{r+1}{i}\\sum_{k=0}^{r}a_k(j-i)^k.$$\n\n指数为零的项采用 $0^0=1$。",
+          "title": "图带形多面体 h 星多项式的 Tutte 公式",
+          "value": "把图的 Tutte 特化与 Ehrhart 分子的逐项系数公式写成可验证的命题。"
+        }
+      }
+    }
+  }
 }
